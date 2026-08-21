@@ -2,6 +2,10 @@
 
 PXT ?= pxt
 
+# Normalize the version: pxt.json wants x.y.z, the git tag wants vx.y.z.
+PXT_VERSION := $(shell echo "$(VERSION)" | sed 's/^v//')
+GIT_VERSION := $(shell echo "$(VERSION)" | awk '{sub(/^v?/,""); print "v"$$1}')
+
 target:
 	$(PXT) target microbit
 
@@ -16,19 +20,19 @@ check: build
 test: build
 
 release: build
-	@test -n "$(VERSION)" || (echo "Usage: make release VERSION=v*.*.**" && exit 1)
-	python3 -c 'import json; p="pxt.json"; v="$(VERSION)"; v=v[1:] if v.startswith("v") else v; data=json.load(open(p)); data["version"]=v; open(p,"w").write(json.dumps(data, indent=4) + "\n")'
+	@test -n "$(VERSION)" || (echo "Usage: make release VERSION=[v]x.y.z" && exit 1)
+	python3 -c 'import json; p="pxt.json"; v="$(PXT_VERSION)"; data=json.load(open(p)); data["version"]=v; open(p,"w").write(json.dumps(data, indent=4) + "\n")'
 	git add -A
-	git diff --cached --quiet --exit-code || git commit -m "Release $(VERSION)"
+	git diff --cached --quiet --exit-code || git commit -m "Release $(GIT_VERSION)"
 	git push
-	$(MAKE) push-tag VERSION=$(VERSION)
+	$(MAKE) push-tag VERSION=$(GIT_VERSION)
 
 tag:
-	@test -n "$(VERSION)" || (echo "Usage: make tag VERSION=*.*.**" && exit 1)
-	git rev-parse "$(VERSION)" >/dev/null 2>&1 || git tag "$(VERSION)"
+	@test -n "$(VERSION)" || (echo "Usage: make tag VERSION=[v]x.y.z" && exit 1)
+	git rev-parse "$(GIT_VERSION)" >/dev/null 2>&1 || git tag "$(GIT_VERSION)"
 
 push-tag: tag
-	git push origin "$(VERSION)"
+	git push origin "$(GIT_VERSION)"
 
 clean:
 	rm -rf built
@@ -40,7 +44,8 @@ help:
 	@echo "  make build  - init target, install dependencies, and compile the MakeCode extension"
 	@echo "  make check  - alias for build"
 	@echo "  make test   - alias for build"
-	@echo "  make release VERSION=v1.0.39 - update pxt.json, commit, push, tag, and push tag"
-	@echo "  make tag VERSION=v1.0.39 - create a local release tag"
-	@echo "  make push-tag VERSION=v1.0.39 - create and push a release tag"
+	@echo "  make release VERSION=0.1.1 - bump pxt.json, commit, push, and tag vx.y.z"
+	@echo "  make release VERSION=v0.1.1 - same as above"
+	@echo "  make tag VERSION=0.1.1 - create a local release tag (always normalized to v0.1.1)"
+	@echo "  make push-tag VERSION=0.1.1 - create and push the release tag"
 	@echo "  make clean  - remove local PXT build output"

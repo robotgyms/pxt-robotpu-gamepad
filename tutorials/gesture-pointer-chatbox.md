@@ -1,6 +1,6 @@
-# Gesture Pointer (micro:bit V2 only)
+# Gesture Pointer Chatbox (micro:bit V2 only)
 
-This tutorial shows how to add a **logo-touch gesture pointer** to the Robot PU gamepad. Tapping the micro:bit logo picks a word from a grid based on the current pitch/roll tilt.
+This tutorial shows how to add a **logo-touch gesture pointer** to the Robot PU gamepad. Tapping the micro:bit logo picks a word from a grid based on the current pitch/roll tilt. It makes Robot Pu say what you picked from the grid, so Robot PU becomes a chatbox under your control.
 
 > This requires the **micro:bit V2** touch logo. It will not work on V1.
 
@@ -63,9 +63,9 @@ let c = 0
 
 function add_content() {
     sentences = [
-        ["Thank you!", "Nice to meet you!", "please", "your are welcomed"],
+        ["Thank you!", "Nice to meet you!", "please", "you are welcome"],
         ["yes!", "possible", "I am not sure.", "no!"],
-        ["How are you?", "What is your name", "My name is Pe you", "Good Bye"],
+        ["How are you?", "What is your name", "My name is PU", "Good Bye"],
         ["Good Morning", "Good afternoon", "Good night", "Happy Birthday!"]
     ]
 }
@@ -98,6 +98,42 @@ input.onLogoEvent(TouchButtonEvent.Pressed, function () {
    - If they are, it picks `sentences[r][c]` and sends it to Robot Pu with the `#put` prefix.
    - If the gesture points outside the grid, it sends `#pulogo` with value `1`.
 
+## Fun use cases
+
+### Birthday party speech
+
+Replace the `sentences` grid with birthday phrases and turn the gamepad into a party host. Tilt and tap the logo to let Robot Pu announce each line of the show:
+
+```typescript
+sentences = [
+    ["Happy Birthday!", "Make a wish!", "Blow out candles!", "Time for cake!"],
+    ["You are awesome!", "Let's celebrate!", "Hip hip hooray!", "Give gifts!"],
+    ["Open presents!", "Eat more cake!", "Sing with me!", "Dance now!"],
+    ["Best party ever!", "Thank you for coming!", "Good night!", "See you soon!"]
+]
+```
+
+### Talk show
+
+Turn Robot Pu into a talk-show guest or host. Use one column for questions and another for answers, or one row for greetings and another for jokes. Tilt to the topic, tap the logo, and Robot Pu speaks.
+
+### Quiz game
+
+Make a 4×4 answer board. Ask a question aloud, then tilt the gamepad to the answer you want Robot Pu to say. The other players can try to guess which answer will come next.
+
+### Greeting bot
+
+Load the grid with greetings for different times of day and occasions:
+
+```typescript
+sentences = [
+    ["Good Morning!", "Good afternoon!", "Good evening!", "Good night!"],
+    ["Hello!", "How are you?", "Nice to meet you!", "See you later!"],
+    ["Happy Birthday!", "Merry Christmas!", "Happy New Year!", "Happy Halloween!"],
+    ["Good luck!", "Well done!", "Thank you!", "You are welcome!"]
+]
+```
+
 ## Try it
 
 1. Add the code to the gamepad micro:bit.
@@ -106,4 +142,4 @@ input.onLogoEvent(TouchButtonEvent.Pressed, function () {
 
 ## Challenge
 
-Can you expand the `sentences` matrix to 5×5? Try adding more phrases and see how `r` and `c` must stay inside the new grid bounds.
+Can you expand the `sentences` matrix to 5×5? Try adding more phrases and see how `r` and `c` must stay inside the new grid bounds. Can you design a talk-show script or a birthday speech using the extra space?

@@ -81,4 +81,4 @@ Then upload the program to the robot micro:bit.
 
 ## Optional V2 feature
 
-If your gamepad micro:bit is V2, you can add the logo-touch sentence picker shown in `gesture-pointer.md`.
+If your gamepad micro:bit is V2, you can add the logo-touch sentence picker shown in `gesture-pointer-chatbox.md`.

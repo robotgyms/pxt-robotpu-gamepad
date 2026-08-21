@@ -11,6 +11,7 @@ Watch the full lesson on YouTube: [Robot PU Space Invaders](https://youtu.be/IzJ
 - A **Robot PU** with a micro:bit installed
 - A second micro:bit for the **gamepad**
 - Both micro:bits set to the same radio channel
+- The `pxt-robotpu-gamepad` extension
 - MakeCode `game` and `music` packages added to the project
 
 ## What happens in the game
@@ -23,7 +24,8 @@ Watch the full lesson on YouTube: [Robot PU Space Invaders](https://youtu.be/IzJ
 ## How the code works
 
 ### 1. Setup
-- `init_radio()` sets the radio group to **166** and shows the channel on the LED display.
+- `robotPuGamepad.setName("PU")` announces the gamepad name to the robot.
+- `robotPuGamepad.setChannel(166)` sets the radio group.
 - `init_buttons()` enables pull-up resistors on the external gamepad pins **P8, P13–P16**.
 - The game creates three invader sprites (`ship`, `ship2`, `ship3`) at the top and one `player` sprite at the bottom.
 
@@ -47,7 +49,7 @@ Watch the full lesson on YouTube: [Robot PU Space Invaders](https://youtu.be/IzJ
 
 ### 5. Channel buttons A / B
 - **A** increases the radio channel; **B** decreases it.
-- Each press updates `radio.setGroup` so the gamepad and Robot Pu stay on the same channel.
+- Each press calls `robotPuGamepad.setChannel(...)` so the gamepad and Robot Pu stay on the same channel.
 
 ### 6. Robot Pu side
 - The Robot Pu micro:bit uses `radio.onReceivedValue` and `radio.onReceivedString` to forward the messages to `robotPuPro.runKeyValueCommand` and `robotPuPro.runStringCommand`, making the robot talk and react.
@@ -83,13 +85,6 @@ function game_move() {
     radio.sendValue("#puroll", input.rotation(Rotation.Roll))
 }
 
-function init_radio() {
-    channel = 166
-    hidden = 160
-    radio.setGroup(channel)
-    basic.showNumber(channel - hidden)
-}
-
 function init_buttons() {
     pins.setPull(DigitalPin.P8, PinPullMode.PullUp)
     pins.setPull(DigitalPin.P13, PinPullMode.PullUp)
@@ -108,13 +103,15 @@ let hidden = 0
 
 hidden = 160
 channel = 166
-init_radio()
 init_buttons()
 
 ship = game.createSprite(randint(0, 4), 0)
 ship2 = game.createSprite(randint(0, 4), 0)
 ship3 = game.createSprite(randint(0, 4), 0)
 player = game.createSprite(2, 4)
+
+robotPuGamepad.setName("PU")
+robotPuGamepad.setChannel(channel)
 radio.sendString("#put" + "Game started!")
 
 pins.onPulsed(DigitalPin.P16, PulseValue.High, function () {
@@ -155,8 +152,8 @@ input.onButtonPressed(Button.A, function () {
     if (channel > 255) {
         channel = 0
     }
-    radio.setGroup(channel)
-    basic.showNumber(channel - hidden)
+    robotPuGamepad.setChannel(channel)
+    basic.showNumber(channel)
 })
 
 input.onButtonPressed(Button.B, function () {
@@ -165,8 +162,8 @@ input.onButtonPressed(Button.B, function () {
     if (channel < 0) {
         channel = 255
     }
-    radio.setGroup(channel)
-    basic.showNumber(channel - hidden)
+    robotPuGamepad.setChannel(channel)
+    basic.showNumber(channel)
 })
 
 basic.forever(function () {

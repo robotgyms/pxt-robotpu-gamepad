@@ -11,6 +11,8 @@ namespace robotPuGamepad {
     let cmd_count = 0
     let x = 0
     let y = 0
+    let pitch = 0
+    let roll = 0
     let buttonHandlers: (() => void)[] = []
 
     /**
@@ -143,15 +145,25 @@ namespace robotPuGamepad {
 
         control.inBackground(function () {
             while (true) {
-                x = (512 - pins.analogReadPin(AnalogPin.P2)) / 512
-                y = (512 - pins.analogReadPin(AnalogPin.P1)) / 512
-                radio.sendValue("#puturn", x)
-                radio.sendValue("#puspeed", y)
-                radio.sendValue("#pupitch", input.rotation(Rotation.Pitch))
-                radio.sendValue("#puroll", input.rotation(Rotation.Roll))
+                readJoystick()
+                readGesture()
                 basic.pause(10)
             }
         })
+    }
+
+    function readJoystick(): void {
+        x = (512 - pins.analogReadPin(AnalogPin.P2)) / 512
+        y = (512 - pins.analogReadPin(AnalogPin.P1)) / 512
+        radio.sendValue("#puturn", x)
+        radio.sendValue("#puspeed", y)
+    }
+
+    function readGesture(): void {
+        pitch = input.rotation(Rotation.Pitch)
+        roll = input.rotation(Rotation.Roll)
+        radio.sendValue("#pupitch", pitch)
+        radio.sendValue("#puroll", roll)
     }
 
     /**

@@ -37,7 +37,7 @@ let name = "Pu"
 
 function add_content() {
     sentences = [
-        ["Thank you!", "Nice to meet you!", "please", "your are welcomed"],
+        ["Thank you!", "Nice to meet you!", "please", "you are welcome"],
         ["yes!", "possible", "I am not sure.", "no!"],
         ["How are you?", "What is your name", "My name is " + name, "Good Bye"],
         ["Good Morning", "Good afternoon", "Good night", "Happy Birthday!"]

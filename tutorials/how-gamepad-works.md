@@ -12,15 +12,32 @@ This is the original gamepad program that shows how a second micro:bit can be tu
 ## The full program
 
 ```typescript
+
+let y = 0
+let x = 0
+let pitch = 0
+let roll = 0    
+let my_word = ""
+let c = 0
+let r = 0
+let cmd_count = 0
+let ack_count = 0
+let name = ""
+let hidden = 0
+let channel = 0
+
 pins.onPulsed(DigitalPin.P16, PulseValue.High, function () {
     radio.sendValue("#puB", 4)
 })
+
 pins.onPulsed(DigitalPin.P13, PulseValue.High, function () {
     radio.sendValue("#puB", 1)
 })
+
 pins.onPulsed(DigitalPin.P14, PulseValue.High, function () {
     radio.sendValue("#puB", 2)
 })
+
 input.onButtonPressed(Button.A, function () {
     radio.sendValue("#puA", 1)
     channel += 1
@@ -30,9 +47,11 @@ input.onButtonPressed(Button.A, function () {
     radio.setGroup(channel)
     basic.showNumber(channel - hidden)
 })
+
 pins.onPulsed(DigitalPin.P15, PulseValue.High, function () {
     radio.sendValue("#puB", 3)
 })
+
 input.onButtonPressed(Button.AB, function () {
     basic.showNumber(channel)
     radio.sendValue("#puAB", 1)
@@ -40,11 +59,13 @@ input.onButtonPressed(Button.AB, function () {
     basic.showString(name)
     basic.showNumber(channel - hidden)
 })
+
 radio.onReceivedString(function (receivedString) {
     if (receivedString == "#puack") {
         ack_count += 1
     }
 })
+
 input.onButtonPressed(Button.B, function () {
     radio.sendValue("#puB", 1)
     channel += -1
@@ -54,10 +75,12 @@ input.onButtonPressed(Button.B, function () {
     radio.setGroup(channel)
     basic.showNumber(channel - hidden)
 })
+
 pins.onPulsed(DigitalPin.P8, PulseValue.High, function () {
     radio.sendValue("#puB", 0)
     cmd_count += 1
 })
+
 function init_radio () {
     channel = 174
     hidden = 160
@@ -71,6 +94,7 @@ function Init_robot () {
     ack_count = 1
     cmd_count = 1
 }
+
 function init_buttons () {
     pins.setPull(DigitalPin.P8, PinPullMode.PullUp)
     pins.setPull(DigitalPin.P13, PinPullMode.PullUp)
@@ -79,26 +103,26 @@ function init_buttons () {
     pins.setPull(DigitalPin.P16, PinPullMode.PullUp)
 }
 
-let y = 0
-let x = 0
-let my_word = ""
-let c = 0
-let r = 0
-let cmd_count = 0
-let ack_count = 0
-let name = ""
-let hidden = 0
-let channel = 0
+function read_joytick(){
+    x = (512 - pins.analogReadPin(AnalogPin.P2)) / 512
+    y = (512 - pins.analogReadPin(AnalogPin.P1)) / 512
+    radio.sendValue("#puspeed", y)
+    radio.sendValue("#puturn", x)
+}
+
+function read_gesture(){
+    pitch = input.rotation(Rotation.Pitch)
+    roll = input.rotation(Rotation.Roll)
+    radio.sendValue("#pupitch", pitch)
+    radio.sendValue("#puroll", roll)
+}
 
 Init_robot()
 init_buttons()
 basic.forever(function () {
-    x = (512 - pins.analogReadPin(AnalogPin.P2)) / 512
-    y = (512 - pins.analogReadPin(AnalogPin.P1)) / 512
-    radio.sendValue("#puturn", x)
-    radio.sendValue("#puspeed", y)
-    radio.sendValue("#pupitch", input.rotation(Rotation.Pitch))
-    radio.sendValue("#puroll", input.rotation(Rotation.Roll))
+    read_joytick()
+    read_gesture()
+    basic.pause(10)
 })
 ```
 
@@ -112,6 +136,7 @@ At the bottom of the program, several variables are declared:
 - `hidden` — an offset so the LED display shows a small number.
 - `name` — the gamepad name, broadcast with the `#pun` command.
 - `x` and `y` — the joystick values, mapped from the analog pins.
+- `pitch` and `roll` — the gamepad tilt values used for head control.
 
 ### 2. `init_radio()`
 
@@ -121,22 +146,25 @@ This sets the default radio group to `174` and `hidden` to `160`. The radio grou
 
 External buttons are connected to **P8, P13, P14, P15, and P16**. The micro:bit enables internal pull-up resistors on these pins so each pin is high until the button pulls it low.
 
+| Pin | Button | `#puB` value |
+|-----|--------|--------------|
+| P8  | B0     | 0            |
+| P13 | B1     | 1            |
+| P14 | B2     | 2            |
+| P15 | B3     | 3            |
+| P16 | B4     | 4            |
+
 ### 4. `Init_robot()`
 
 This is the startup function. It sets the gamepad name to `"Bob"`, runs `init_radio()`, and initializes the command and acknowledge counters.
 
 ### 5. The main `basic.forever` loop
 
-This runs forever in the background:
+This runs forever in the background. It calls two helper functions — one for the joystick and one for the gamepad tilt:
 
-- It reads the joystick on **P1** and **P2**.
-- It converts the analog 0–1023 value to a `–1` to `1` range.
-- It sends:
-  - `#puturn` — how much the player wants to turn
-  - `#puspeed` — how fast the player wants to move
-  - `#pupitch` and `#puroll` — the current tilt of the gamepad
-
-Robot Pu uses these four values to move and aim.
+- `read_joytick()` — reads the joystick and sends `#puturn` and `#puspeed`.
+- `read_gesture()` — reads the gamepad tilt and sends `#pupitch` and `#puroll`.
+- `basic.pause(10)` — adds a small delay to prevent the loop from overwhelming the radio.
 
 ### 6. External buttons (P8, P13–P16)
 
@@ -152,13 +180,27 @@ Each button sends a `#puB` value when pressed:
 
 These are action buttons. The robot can map each value to a behavior such as jump, dance, kick, or rest.
 
-### 7. A / B / AB buttons
+### 7. `read_joytick()`
+
+This function reads the analog joysticks on **P1** and **P2** and converts their 0–1023 values to a `–1` to `1` range. It then sends:
+
+- `#puturn` — how much the player wants to turn (left/right)
+- `#puspeed` — how fast the player wants to move (forward/backward)
+
+### 8. `read_gesture()`
+
+This function reads the current tilt of the gamepad using `input.rotation`. It sends:
+
+- `#pupitch` — the up/down tilt, controlling the head pitch
+- `#puroll` — the left/right tilt, controlling the head yaw
+
+### 9. A / B / AB buttons
 
 - **Button A** increases the radio `channel` by one, wraps around from `255` to `0`, and shows the new channel.
 - **Button B** decreases the channel.
 - **A + B together** show the current channel, send the name as `#punBob`, and send a status `#puAB 1`.
 
-### 8. `radio.onReceivedString`
+### 10. `radio.onReceivedString`
 
 The gamepad listens for the string `#puack`. Each time it receives one, it increments `ack_count`. This can be used to confirm the robot is receiving the commands.
 

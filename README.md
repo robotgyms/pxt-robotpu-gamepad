@@ -137,12 +137,12 @@ See the [tutorials](tutorials/) folder for lesson guides:
 - `hello-robotpu.md` — basic remote control
 - `game-space-invader.md` — play Space Invaders with Robot Pu
 - `game-hid-and-seek.md` — find Robot Pu when it changes radio channels
-- `gesture-pointer.md` — V2 logo touch sentence picker
+- `gesture-pointer-chatbox.md` — V2 logo touch chatbox
 
 ## Supported hardware
 
 - micro:bit V1 and V2 (the base gamepad does not use V2-only features)
-- Some tutorials such as `gesture-pointer.md` require the micro:bit V2 touch logo
+- Some tutorials such as `gesture-pointer-chatbox.md` require the micro:bit V2 touch logo
 
 ## License
 
