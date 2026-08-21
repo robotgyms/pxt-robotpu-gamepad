@@ -1,0 +1,16 @@
+{
+    "robotPuGamepad|block": "Robot PU 游戏手柄",
+    "robotPuGamepad.start|block": "启动 Robot PU 游戏手柄",
+    "robotPuGamepad.setName|block": "设置游戏手柄名字为 %value",
+    "robotPuGamepad.setChannel|block": "设置游戏手柄频道为 %value",
+    "robotPuGamepad.currentChannel|block": "游戏手柄频道",
+    "robotPuGamepad.defaultButton|block": "使用默认按钮控制",
+    "robotPuGamepad.onButtonB|block": "当游戏手柄按钮 %id 被按下",
+    "robotPuGamepad.GamepadButton.B0|block": "B0",
+    "robotPuGamepad.GamepadButton.B1|block": "B1",
+    "robotPuGamepad.GamepadButton.B2|block": "B2",
+    "robotPuGamepad.GamepadButton.B3|block": "B3",
+    "robotPuGamepad.GamepadButton.B4|block": "B4",
+    "{id:category}RobotPuGamepad": "Robot PU 游戏手柄",
+    "{id:group}Setup": "设置"
+}

@@ -1,0 +1,27 @@
+{
+    "name": "pxt-robotpu-gamepad",
+    "version": "0.1.1",
+    "description": "MakeCode extension for the Robot PU radio gamepad.",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*",
+        "radio": "*",
+        "microphone": "*"
+    },
+    "files": [
+        "main.ts",
+        "README.md",
+        "_locales/zh-CN/pxt-robotpu-gamepad-strings.json",
+        "_locales/zh-CN/pxt-robotpu-gamepad-jsdoc-strings.json",
+        "_locales/zh-TW/pxt-robotpu-gamepad-strings.json",
+        "_locales/zh-TW/pxt-robotpu-gamepad-jsdoc-strings.json"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "public": true,
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "tsprj"
+}

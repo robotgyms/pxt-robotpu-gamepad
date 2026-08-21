@@ -1,0 +1,8 @@
+built/
+node_modules/
+pxt_modules/
+package.json
+package-lock.json
+tsconfig.json
+.pxt/
+.DS_Store

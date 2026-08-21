@@ -1,0 +1,12 @@
+{
+    "robotPuGamepad": "Robot PU 游戏手柄的 MakeCode 模块。",
+    "robotPuGamepad.start": "启动 Robot PU 游戏手柄。请在开机时调用。",
+    "robotPuGamepad.setName": "设置要通过无线电广播的游戏手柄名称。",
+    "robotPuGamepad.setName|param|value": "游戏手柄名称，例如：\"PU\"",
+    "robotPuGamepad.setChannel": "设置无线电频道并更新游戏手柄的无线电组。",
+    "robotPuGamepad.setChannel|param|value": "无线电频道，例如：166",
+    "robotPuGamepad.currentChannel": "获取当前无线电频道。",
+    "robotPuGamepad.defaultButton": "将 B0-B4 按钮设置为默认的机器人 PU 控制。",
+    "robotPuGamepad.onButtonB": "当某个游戏手柄 B 按钮被按下时运行自定义代码。",
+    "robotPuGamepad.onButtonB|param|id": "B 按钮，例如：GamepadButton.B0"
+}
