@@ -4,7 +4,7 @@
     "robotPuGamepad.setName|block": "設定遊戲手把名稱為 %value",
     "robotPuGamepad.setChannel|block": "設定遊戲手把頻道為 %value",
     "robotPuGamepad.currentChannel|block": "遊戲手把頻道",
-    "robotPuGamepad.defaultButton|block": "使用預設按鈕控制",
+    "robotPuGamepad.useDefaultButtonControls|block": "使用預設按鈕控制",
     "robotPuGamepad.onButtonB|block": "當遊戲手把按鈕 %id 被按下",
     "robotPuGamepad.GamepadButton.B0|block": "B0",
     "robotPuGamepad.GamepadButton.B1|block": "B1",

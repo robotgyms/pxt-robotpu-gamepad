@@ -36,7 +36,7 @@ After `start()`, the gamepad sends these radio values to the robot:
 You can restore the default button actions at any time with:
 
 ```typescript
-robotPuGamepad.defaultButton()
+robotPuGamepad.useDefaultButtonControls()
 ```
 
 ### Custom button mapping
@@ -50,7 +50,7 @@ robotPuGamepad.onButtonB(robotPuGamepad.GamepadButton.B0, function () {
 ```
 Note: this will override the default button action for B0.
 
-You can use `defaultButton()` to restore the default button actions.
+You can use `useDefaultButtonControls()` to restore the default button actions.
 
 ## Part 2 — Robot PU micro:bit
 

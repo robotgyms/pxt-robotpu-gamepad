@@ -20,7 +20,7 @@ for PXT/microbit
 
 | Block | Description |
 |-------|-------------|
-| `start Robot PU gamepad` | Initializes the radio, buttons, and default joystick / button handlers. |
+| `start gamepad` | Initializes the radio, buttons, and default joystick / button handlers. |
 | `set robot name to` | Sets the name broadcast over radio. |
 | `set radio channel to` | Sets the radio channel and updates `radio.setGroup`. |
 | `radio channel` | Returns the current radio channel. |

@@ -48,12 +48,12 @@ namespace robotPuGamepad {
     }
 
     /**
-     * Set the default B0-B4 gamepad button controls.
+     * Set the default B0-B4 gamepad button controls to default actions.
      */
     //% blockId=robotpu_gamepad_default_button
     //% block="use default button controls"
     //% weight=70 group="Setup"
-    export function defaultButton(): void {
+    export function useDefaultButtonControls(): void {
         buttonHandlers[GamepadButton.B0] = function () {
             radio.sendValue("#puB", 0)
             cmd_count += 1
@@ -88,7 +88,7 @@ namespace robotPuGamepad {
      * Start the Robot PU gamepad. Call this in the on-start block.
      */
     //% blockId=robotpu_gamepad_start
-    //% block="start Robot PU gamepad"
+    //% block="start gamepad"
     //% weight=100 group="Setup"
     export function start(): void {
         initRadio()
@@ -125,7 +125,7 @@ namespace robotPuGamepad {
             basic.showNumber(channel - hidden)
         })
 
-        defaultButton()
+        useDefaultButtonControls()
 
         pins.onPulsed(DigitalPin.P8, PulseValue.High, function () {
             if (buttonHandlers[GamepadButton.B0]) buttonHandlers[GamepadButton.B0]()

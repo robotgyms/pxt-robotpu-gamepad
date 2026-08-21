@@ -6,7 +6,7 @@
     "robotPuGamepad.setChannel": "设置无线电频道并更新游戏手柄的无线电组。",
     "robotPuGamepad.setChannel|param|value": "无线电频道，例如：166",
     "robotPuGamepad.currentChannel": "获取当前无线电频道。",
-    "robotPuGamepad.defaultButton": "将 B0-B4 按钮设置为默认的机器人 PU 控制。",
+    "robotPuGamepad.useDefaultButtonControls": "将 B0-B4 按钮设置为默认的机器人 PU 控制。",
     "robotPuGamepad.onButtonB": "当某个游戏手柄 B 按钮被按下时运行自定义代码。",
     "robotPuGamepad.onButtonB|param|id": "B 按钮，例如：GamepadButton.B0"
 }
