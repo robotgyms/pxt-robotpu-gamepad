@@ -129,10 +129,11 @@ basic.showNumber(robotPuGamepad.currentChannel())
 robotPuGamepad.setChannel(166)
 robotPuGamepad.setName("PU")
 
-// Make B0 say a greeting instead of the default action
+// Make B0 say a greeting instead of the default action. You have to write code to handle the #putHello command on the robot side, otherwise it will be ignored.
 robotPuGamepad.onButton(robotPuGamepad.GamepadButton.B0, function () {
     radio.sendString("#putHello, I am PU")
 })
+
 
 robotPuGamepad.start()
 
