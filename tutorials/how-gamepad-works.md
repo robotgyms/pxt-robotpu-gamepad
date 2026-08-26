@@ -138,9 +138,11 @@ At the bottom of the program, several variables are declared:
 - `x` and `y` — the joystick values, mapped from the analog pins.
 - `pitch` and `roll` — the gamepad tilt values used for head control.
 
-### 2. `init_radio()`
+### 2. `init_radio()` / `initRadio()`
 
-This sets the default radio group to `174` and `hidden` to `160`. The radio group tells the micro:bit which "channel" to use. The LED display shows `channel - hidden` (so `174 - 160 = 14` at start). Both the gamepad and the robot must use the same radio group to talk.
+The original program sets the default radio group to `174` and `hidden` to `160`. The radio group tells the micro:bit which "channel" to use. The LED display shows `channel - hidden` (so `174 - 160 = 14` at start). Both the gamepad and the robot must use the same radio group to talk.
+
+In the `pxt-robotpu-gamepad` extension, `setChannel()` stores the channel value and `initRadio()` uses it when `start()` runs. This means you can call `robotPuGamepad.setChannel(166)` before `start()` and the gamepad will honor your choice instead of resetting it.
 
 ### 3. `init_buttons()`
 
@@ -180,19 +182,23 @@ Each button sends a `#puB` value when pressed:
 
 These are action buttons. The robot can map each value to a behavior such as jump, dance, kick, or rest.
 
-### 7. `read_joytick()`
+### 7. `read_joytick()` / `readJoystick()`
 
 This function reads the analog joysticks on **P1** and **P2** and converts their 0–1023 values to a `–1` to `1` range. It then sends:
 
 - `#puturn` — how much the player wants to turn (left/right)
 - `#puspeed` — how fast the player wants to move (forward/backward)
 
-### 8. `read_gesture()`
+In the extension, these are split into `robotPuGamepad.sendTurn()` and `robotPuGamepad.sendSpeed()`. You can also call them directly from your own code.
+
+### 8. `read_gesture()` / `readGesture()`
 
 This function reads the current tilt of the gamepad using `input.rotation`. It sends:
 
 - `#pupitch` — the up/down tilt, controlling the head pitch
 - `#puroll` — the left/right tilt, controlling the head yaw
+
+In the extension, this becomes `robotPuGamepad.sendPitch()` and `robotPuGamepad.sendRoll()`.
 
 ### 9. A / B / AB buttons
 
@@ -204,6 +210,17 @@ This function reads the current tilt of the gamepad using `input.rotation`. It s
 
 The gamepad listens for the string `#puack`. Each time it receives one, it increments `ack_count`. This can be used to confirm the robot is receiving the commands.
 
+
+### 11. How the extension wraps this code
+
+The current `pxt-robotpu-gamepad` extension turns the original program into these helpers:
+
+- `robotPuGamepad.start()` — sets up radio, buttons, and the background loop.
+- `robotPuGamepad.setChannel()` and `robotPuGamepad.setName()` — set the channel and name before `start()`.
+- `robotPuGamepad.joystickX()` and `robotPuGamepad.joystickY()` — read the analog joysticks.
+- `robotPuGamepad.sendSpeed()`, `sendTurn()`, `sendPitch()`, `sendRoll()`, `sendButton()` — wrap `radio.sendValue`.
+
+When you use the extension, `start()` calls `initRadio()`, `initButtons()`, and `useDefaultButtonControls()` for you.
 
 ## Radio commands and protocols
 

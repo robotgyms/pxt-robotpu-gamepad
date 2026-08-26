@@ -30,6 +30,11 @@ for PXT/microbit
 | `on gamepad button [B0] pressed` | Runs custom code when a B0–B4 button is pressed. |
 | `joystick x` | Read the left/right joystick value (`-1 .. 1`). |
 | `joystick y` | Read the forward/backward joystick value (`-1 .. 1`). |
+|| `send speed` | Send a `#puspeed` value to the robot. |
+|| `send turn` | Send a `#puturn` value to the robot. |
+|| `send pitch` | Send a `#pupitch` value to the robot. |
+|| `send roll` | Send a `#puroll` value to the robot. |
+|| `send button` | Send a `#puB` action to the robot. |
 
 ## How the gamepad works
 

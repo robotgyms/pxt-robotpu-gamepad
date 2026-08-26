@@ -91,6 +91,26 @@ let roll = input.rotation(Rotation.Roll)
 let pitch = input.rotation(Rotation.Pitch)
 ```
 
+## Send raw radio commands
+
+The gamepad normally sends joystick, button, and tilt data automatically. You can also send these commands manually with the new `send` blocks:
+
+```typescript
+robotPuGamepad.sendSpeed(0.5)
+robotPuGamepad.sendTurn(-0.5)
+robotPuGamepad.sendPitch(15)
+robotPuGamepad.sendRoll(15)
+robotPuGamepad.sendButton(robotPuGamepad.GamepadButton.B0)
+```
+
+- `sendSpeed` sends `#puspeed` (`-1` to `1`).
+- `sendTurn` sends `#puturn` (`-1` is left, `1` is right, `0` is straight).
+- `sendPitch` sends `#pupitch` in degrees.
+- `sendRoll` sends `#puroll` in degrees.
+- `sendButton` sends a `#puB` action for `B0`–`B4`.
+
+These are useful when you want to drive the robot from code instead of the joystick.
+
 ## Channel and name
 
 You can change the radio channel and name at any time:

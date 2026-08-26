@@ -59,8 +59,8 @@ input.onGesture(Gesture.Shake, function () {
         radio.setGroup(index)
         basic.showNumber(index)
         radio.sendString("#put where are you?")
-        radio.sendValue("#puspeed", 2)
-        radio.sendValue("#puturn", 0.8)
+        robotPuGamepad.sendSpeed(2)
+        robotPuGamepad.sendTurn(0.8)
         basic.pause(3000)
     }
 })

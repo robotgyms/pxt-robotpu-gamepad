@@ -52,6 +52,24 @@ Note: this will override the default button action for B0.
 
 You can use `useDefaultButtonControls()` to restore the default button actions.
 
+## Manual radio commands
+
+If you want to control the robot without the joystick, you can send raw commands directly:
+
+```typescript
+robotPuGamepad.sendSpeed(0.5)
+robotPuGamepad.sendTurn(0.5)
+robotPuGamepad.sendPitch(15)
+robotPuGamepad.sendRoll(15)
+robotPuGamepad.sendButton(robotPuGamepad.GamepadButton.B0)
+```
+
+- `sendSpeed` sends `#puspeed` (`-1` to `1`).
+- `sendTurn` sends `#puturn` (`-1` is left, `1` is right, `0` is straight).
+- `sendPitch` sends `#pupitch` (degrees).
+- `sendRoll` sends `#puroll` (degrees).
+- `sendButton` sends `#puB` with a `B0`–`B4` value.
+
 ## Part 2 — Robot PU micro:bit
 
 1. Create a second micro:bit project.

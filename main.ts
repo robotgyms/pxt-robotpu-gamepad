@@ -32,8 +32,6 @@ namespace robotPuGamepad {
     }
 
     function initRadio(): void {
-        channel = 166
-        hidden = 160
         radio.setGroup(channel)
         basic.showNumber(channel)
         basic.showNumber(channel - hidden)
@@ -172,18 +170,75 @@ namespace robotPuGamepad {
         return (512 - pins.analogReadPin(AnalogPin.P1)) / 512
     }
 
+    /**
+     * Send a speed value to the robot.
+     * @param speed the speed, eg: 0.5
+     */
+    //% blockId=robotpu_gamepad_send_speed
+    //% block="send speed %speed"
+    //% speed.min=-1 speed.max=1
+    //% weight=48 group="Setup"
+    export function sendSpeed(speed: number): void {
+        radio.sendValue("#puspeed", speed)
+    }
+
+    /**
+     * Send a turn value to the robot. -1 turns left, 1 turns right, 0 is straight.
+     * @param turn the turn, eg: 0.5
+     */
+    //% blockId=robotpu_gamepad_send_turn
+    //% block="send turn %turn"
+    //% turn.min=-1 turn.max=1 turn.defl=0
+    //% weight=47 group="Setup"
+    export function sendTurn(turn: number): void {
+        radio.sendValue("#puturn", turn)
+    }
+
+    /**
+     * Send a head pitch value to the robot.
+     * @param pitch the pitch, eg: 15
+     */
+    //% blockId=robotpu_gamepad_send_pitch
+    //% block="send pitch %pitch"
+    //% weight=46 group="Setup"
+    export function sendPitch(pitch: number): void {
+        radio.sendValue("#pupitch", pitch)
+    }
+
+    /**
+     * Send a head roll value to the robot.
+     * @param roll the roll, eg: 15
+     */
+    //% blockId=robotpu_gamepad_send_roll
+    //% block="send roll %roll"
+    //% weight=45 group="Setup"
+    export function sendRoll(roll: number): void {
+        radio.sendValue("#puroll", roll)
+    }
+
+    /**
+     * Send a button action to the robot.
+     * @param button the button, eg: GamepadButton.B0
+     */
+    //% blockId=robotpu_gamepad_send_button
+    //% block="send button %button"
+    //% weight=44 group="Setup"
+    export function sendButton(button: GamepadButton): void {
+        radio.sendValue("#puB", button)
+    }
+
     function readJoystick(): void {
         x = joystickX()
         y = joystickY()
-        radio.sendValue("#puturn", x)
-        radio.sendValue("#puspeed", y)
+        sendTurn(x)
+        sendSpeed(y)
     }
 
     function readGesture(): void {
         pitch = input.rotation(Rotation.Pitch)
         roll = input.rotation(Rotation.Roll)
-        radio.sendValue("#pupitch", pitch)
-        radio.sendValue("#puroll", roll)
+        sendPitch(pitch)
+        sendRoll(roll)
     }
 
     /**

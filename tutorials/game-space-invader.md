@@ -81,8 +81,8 @@ function you_lose() {
 }
 
 function game_move() {
-    radio.sendValue("#pupitch", input.rotation(Rotation.Pitch))
-    radio.sendValue("#puroll", input.rotation(Rotation.Roll))
+    robotPuGamepad.sendPitch(input.rotation(Rotation.Pitch))
+    robotPuGamepad.sendRoll(input.rotation(Rotation.Roll))
 }
 
 function init_buttons() {

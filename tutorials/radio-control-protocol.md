@@ -127,19 +127,19 @@ Both micro:bits must use the same group. Press **A** / **B** on the gamepad to c
 
 ## Custom radio commands
 
-If you do not want to use the built-in gamepad blocks, you can send commands directly with the `radio` blocks:
+If you do not want to use the built-in gamepad blocks, you can send commands directly with the `radio` blocks, or use the new `send` helpers in the extension:
 
 ```typescript
-radio.setGroup(166)
-
-// Drive forward slowly
-radio.sendValue("#puspeed", 0.5)
-radio.sendValue("#puturn", 0)
-
-// Say something
+// Using the gamepad helpers
+robotPuGamepad.sendSpeed(0.5)
+robotPuGamepad.sendTurn(0)
+robotPuGamepad.sendButton(robotPuGamepad.GamepadButton.B4)
 radio.sendString("#putHello, I am PU")
 
-// Make the robot wave
+// Or using raw radio blocks
+radio.setGroup(166)
+radio.sendValue("#puspeed", 0.5)
+radio.sendValue("#puturn", 0)
 radio.sendValue("#puB", 4)
 ```
 
