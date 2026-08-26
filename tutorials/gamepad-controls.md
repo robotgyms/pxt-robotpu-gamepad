@@ -16,9 +16,11 @@ Every gamepad program should begin with `robotPuGamepad.start()`. This sets up t
 
 ```typescript
 robotPuGamepad.setChannel(166)
-robotPuGamepad.setName("PU")
 robotPuGamepad.start()
 ```
+
+This is the minimum setup required to get the gamepad working to control the robot PU using default button mappings.
+
 
 ## Joystick
 
