@@ -44,7 +44,7 @@ robotPuGamepad.useDefaultButtonControls()
 Use the `on gamepad button` block to run your own code. This example makes **B0** send a different radio message:
 
 ```typescript
-robotPuGamepad.onButtonB(robotPuGamepad.GamepadButton.B0, function () {
+robotPuGamepad.onButton(robotPuGamepad.GamepadButton.B0, function () {
     radio.sendString("#puB0")
 })
 ```

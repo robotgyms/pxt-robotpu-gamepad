@@ -7,6 +7,6 @@
     "robotPuGamepad.setChannel|param|value": "無線電頻道，例如：166",
     "robotPuGamepad.currentChannel": "取得目前無線電頻道。",
     "robotPuGamepad.useDefaultButtonControls": "將 B0-B4 按鈕設定為預設的機器人 PU 控制。",
-    "robotPuGamepad.onButtonB": "當某個遊戲手把 B 按鈕被按下時執行自訂程式碼。",
-    "robotPuGamepad.onButtonB|param|id": "B 按鈕，例如：GamepadButton.B0"
+    "robotPuGamepad.onButton": "當某個遊戲手把 B 按鈕被按下時執行自訂程式碼。",
+    "robotPuGamepad.onButton|param|id": "B 按鈕，例如：GamepadButton.B0"
 }

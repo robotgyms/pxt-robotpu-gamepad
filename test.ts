@@ -1,8 +1,10 @@
 robotPuGamepad.setChannel(166)
 robotPuGamepad.setName("PU")
 robotPuGamepad.useDefaultButtonControls()
-robotPuGamepad.onButtonB(robotPuGamepad.GamepadButton.B0, function () {
+robotPuGamepad.onButton(robotPuGamepad.GamepadButton.B0, function () {
     radio.sendString("#putHello")
 })
 robotPuGamepad.start()
 basic.showNumber(robotPuGamepad.currentChannel())
+basic.showNumber(robotPuGamepad.joystickX())
+basic.showNumber(robotPuGamepad.joystickY())

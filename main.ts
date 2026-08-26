@@ -73,14 +73,14 @@ namespace robotPuGamepad {
     }
 
     /**
-     * Run code when a gamepad B button is pressed.
-     * @param id the B button, eg: GamepadButton.B0
+     * Run code when a gamepad button is pressed.
+     * @param id the button, eg: GamepadButton.B0
      */
     //% blockId=robotpu_gamepad_on_button
     //% block="on gamepad button %id pressed"
     //% id.defl=robotPuGamepad.GamepadButton.B0
     //% weight=60 group="Setup"
-    export function onButtonB(id: GamepadButton, handler: () => void): void {
+    export function onButton(id: GamepadButton, handler: () => void): void {
         buttonHandlers[id as number] = handler
     }
 
@@ -152,9 +152,29 @@ namespace robotPuGamepad {
         })
     }
 
+    /**
+     * Get the joystick x value (left/right).
+     */
+    //% blockId=robotpu_gamepad_joystick_x
+    //% block="joystick x"
+    //% weight=55 group="Setup"
+    export function joystickX(): number {
+        return (512 - pins.analogReadPin(AnalogPin.P2)) / 512
+    }
+
+    /**
+     * Get the joystick y value (forward/backward).
+     */
+    //% blockId=robotpu_gamepad_joystick_y
+    //% block="joystick y"
+    //% weight=50 group="Setup"
+    export function joystickY(): number {
+        return (512 - pins.analogReadPin(AnalogPin.P1)) / 512
+    }
+
     function readJoystick(): void {
-        x = (512 - pins.analogReadPin(AnalogPin.P2)) / 512
-        y = (512 - pins.analogReadPin(AnalogPin.P1)) / 512
+        x = joystickX()
+        y = joystickY()
         radio.sendValue("#puturn", x)
         radio.sendValue("#puspeed", y)
     }

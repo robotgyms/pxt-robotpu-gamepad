@@ -5,7 +5,7 @@
     "robotPuGamepad.setChannel|block": "设置游戏手柄频道为 %value",
     "robotPuGamepad.currentChannel|block": "游戏手柄频道",
     "robotPuGamepad.useDefaultButtonControls|block": "使用默认按钮控制",
-    "robotPuGamepad.onButtonB|block": "当游戏手柄按钮 %id 被按下",
+    "robotPuGamepad.onButton|block": "当游戏手柄按钮 %id 被按下",
     "robotPuGamepad.GamepadButton.B0|block": "B0",
     "robotPuGamepad.GamepadButton.B1|block": "B1",
     "robotPuGamepad.GamepadButton.B2|block": "B2",
