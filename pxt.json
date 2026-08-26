@@ -1,6 +1,6 @@
 {
     "name": "pxt-robotpu-gamepad",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "description": "MakeCode extension for the Robot PU radio gamepad.",
     "license": "MIT",
     "dependencies": {
