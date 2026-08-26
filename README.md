@@ -2,6 +2,8 @@
 
 MakeCode / PXT extension for the **Robot PU** radio gamepad. Use this with a second micro:bit to send joystick, button, and channel commands to a Robot PU robot over the micro:bit radio.
 
+Learn more about Robot PU at [robotgyms.com/pu](https://robotgyms.com/pu).
+
 ## Supported targets
 
 for PXT/microbit
@@ -10,7 +12,7 @@ for PXT/microbit
 
 1. Create a new micro:bit MakeCode project.
 2. Add this extension by URL:
-   - `https://github.com/haoningfu/pxt-robotpu-gamepad`
+   - `https://github.com/robotgyms/pxt-robotpu-gamepad`
 3. In the **on start** block add:
    - `set radio channel to` (optional)
    - `set robot name to` (optional)
@@ -26,6 +28,8 @@ for PXT/microbit
 | `radio channel` | Returns the current radio channel. |
 | `use default button controls` | Resets B0–B4 to the default `#puB` commands. |
 | `on gamepad button [B0] pressed` | Runs custom code when a B0–B4 button is pressed. |
+| `joystick x` | Read the left/right joystick value (`-1 .. 1`). |
+| `joystick y` | Read the forward/backward joystick value (`-1 .. 1`). |
 
 ## How the gamepad works
 
@@ -135,8 +139,11 @@ Before running `make release`, make sure your GitHub authentication is configure
 See the [tutorials](tutorials/) folder for lesson guides:
 
 - `hello-robotpu.md` — basic remote control
-- `game-space-invader.md` — play Space Invaders with Robot Pu
-- `game-hid-and-seek.md` — find Robot Pu when it changes radio channels
+- `gamepad-controls.md` — joystick, buttons, and gesture controls
+- `radio-control-protocol.md` — radio commands and how the gamepad talks to Robot PU
+- `how-gamepad-works.md` — deep dive into the gamepad driver and protocol internals
+- `game-space-invader.md` — play Space Invaders game with Robot Pu
+- `game-hid-and-seek.md` — regain control of Robot Pu when it changes radio channels to hide from you
 - `gesture-pointer-chatbox.md` — V2 logo touch chatbox
 
 ## Supported hardware
