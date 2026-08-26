@@ -231,7 +231,7 @@ robotPuGamepad.setName("PU")
 // Make B0 send a custom string instead of the default action.
 // You have to write code on the robot side to handle the #putHello command,
 // otherwise it will be ignored.
-robotPuGamepad.onButton(robotPuGamepad.GamepadButton.B0, function () {
+robotPuGamepad.onButton(robotPuGamepad.GamepadButton.B3, function () {
     radio.sendString("#putHello, I am PU")
 })
 
