@@ -34,9 +34,9 @@ These commands are sent with `radio.sendValue("#key", value)` and processed by `
 | `#puroll` | degrees | Head yaw (left/right). |
 | `#pupitch` | degrees | Head pitch (up/down). |
 | `#puB` | 0..4 | Trigger the mapped B0..B4 action. |
-| `#puA` | 1 | Micro:bit A button pressed on the gamepad. |
-| `#puB` | 1 | Micro:bit B button pressed on the gamepad. |
-| `#puAB` | 1 | Micro:bit A+B buttons pressed together. |
+| `#puA` | 1 | micro:bit A button pressed on the gamepad. |
+| `#puB` | 1 | micro:bit B button pressed on the gamepad. |
+| `#puAB` | 1 | micro:bit A+B buttons pressed together. |
 | `#pulogo` | 1 | Logo touch (V2 only). |
 | `#purs` | pose number | Change to a preset pose. |
 

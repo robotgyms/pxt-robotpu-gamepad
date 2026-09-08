@@ -16,7 +16,7 @@ for PXT/microbit
 3. In the **on start** block add:
    - `set radio channel to` (optional)
    - `set robot name to` (optional)
-   - `start Robot PU gamepad`
+   - `start gamepad`
 
 ## Available blocks
 
@@ -30,11 +30,11 @@ for PXT/microbit
 | `on gamepad button [B0] pressed` | Runs custom code when a B0–B4 button is pressed. |
 | `joystick x` | Read the left/right joystick value (`-1 .. 1`). |
 | `joystick y` | Read the forward/backward joystick value (`-1 .. 1`). |
-|| `send speed` | Send a `#puspeed` value to the robot. |
-|| `send turn` | Send a `#puturn` value to the robot. |
-|| `send pitch` | Send a `#pupitch` value to the robot. |
-|| `send roll` | Send a `#puroll` value to the robot. |
-|| `send button` | Send a `#puB` action to the robot. |
+| `send speed` | Send a `#puspeed` value to the robot. |
+| `send turn` | Send a `#puturn` value to the robot. |
+| `send pitch` | Send a `#pupitch` value to the robot. |
+| `send roll` | Send a `#puroll` value to the robot. |
+| `send button` | Send a `#puB` action to the robot. |
 
 ## How the gamepad works
 
@@ -87,69 +87,17 @@ A phone or app can also control the gamepad through a controller micro:bit that 
 - **A+B** sends the gamepad name and current channel
 - External buttons on **P8, P13–P16** send button commands `#puB 0..4`
 
-## Development with Makefile
-
-This repository includes a `Makefile` to wrap common PXT and release commands.
-
-### Build and compile check
-
-```bash
-make build
-```
-
-This runs:
-
-```bash
-pxt target microbit
-pxt install
-pxt build
-```
-
-You can also use `make check` or `make test` as aliases for `make build`.
-
-### Clean local build output
-
-```bash
-make clean
-```
-
-This removes the local `built/` directory.
-
-### Release a new version
-
-```bash
-make release VERSION=v0.1.0
-```
-
-This will:
-
-1. Run the build.
-2. Update the `version` key in `pxt.json`.
-3. Stage all changes.
-4. Create a git commit named `Release v0.1.0` if there are staged changes.
-5. Push the commit to origin.
-6. Create and push the release tag.
-
-### Other useful targets
-
-- `make target` — install or refresh the MakeCode micro:bit target
-- `make install` — install package dependencies
-- `make tag VERSION=v0.1.0` — create a local git tag
-- `make push-tag VERSION=v0.1.0` — push a tag to origin
-
-Before running `make release`, make sure your GitHub authentication is configured and that the package meets the [BBC MakeCode extension approval](https://makecode.com/extensions/approval) requirements.
-
 ## Tutorials
 
-See the [tutorials](tutorials/) folder for lesson guides:
+See the [tutorials](https://github.com/robotgyms/pxt-robotpu-gamepad/tree/main/tutorials) folder for lesson guides:
 
-- `hello-robotpu.md` — basic remote control
-- `gamepad-controls.md` — joystick, buttons, and gesture controls
-- `radio-control-protocol.md` — radio commands and how the gamepad talks to Robot PU
-- `how-gamepad-works.md` — deep dive into the gamepad driver and protocol internals
-- `game-space-invader.md` — play Space Invaders game with Robot Pu
-- `game-hid-and-seek.md` — regain control of Robot Pu when it changes radio channels to hide from you
-- `gesture-pointer-chatbox.md` — V2 logo touch chatbox
+- [hello-robotpu.md](https://github.com/robotgyms/pxt-robotpu-gamepad/blob/main/tutorials/hello-robotpu.md) — basic remote control
+- [gamepad-controls.md](https://github.com/robotgyms/pxt-robotpu-gamepad/blob/main/tutorials/gamepad-controls.md) — joystick, buttons, and gesture controls
+- [radio-control-protocol.md](https://github.com/robotgyms/pxt-robotpu-gamepad/blob/main/tutorials/radio-control-protocol.md) — radio commands and how the gamepad talks to Robot PU
+- [how-gamepad-works.md](https://github.com/robotgyms/pxt-robotpu-gamepad/blob/main/tutorials/how-gamepad-works.md) — deep dive into the gamepad driver and protocol internals
+- [game-space-invader.md](https://github.com/robotgyms/pxt-robotpu-gamepad/blob/main/tutorials/game-space-invader.md) — play Space Invaders game with Robot Pu
+- [game-hid-and-seek.md](https://github.com/robotgyms/pxt-robotpu-gamepad/blob/main/tutorials/game-hid-and-seek.md) — regain control of Robot Pu when it changes radio channels to hide from you
+- [gesture-pointer-chatbox.md](https://github.com/robotgyms/pxt-robotpu-gamepad/blob/main/tutorials/gesture-pointer-chatbox.md) — V2 logo touch chatbox
 
 ## Supported hardware
 
@@ -158,4 +106,4 @@ See the [tutorials](tutorials/) folder for lesson guides:
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE). The Robot PU name and logos are trademarks of RobotGyms Inc.; see [TRADEMARK.md](TRADEMARK.md).

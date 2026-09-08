@@ -1,13 +1,14 @@
 /**
  * MakeCode blocks for the Robot PU gamepad remote controller.
  */
-//% weight=50 color=#e7660b icon="\uf11b"
+//% weight=50 color=#b34c00 icon="\uf11b"
 //% block="Robot PU Gamepad"
 //% groups='["Setup"]'
 namespace robotPuGamepad {
     let channel = 166
     let hidden = 160
     let name = "PU"
+    let started = false
     let cmd_count = 0
     let x = 0
     let y = 0
@@ -89,6 +90,8 @@ namespace robotPuGamepad {
     //% block="start gamepad"
     //% weight=100 group="Setup"
     export function start(): void {
+        if (started) return
+        started = true
         initRadio()
         initButtons()
         cmd_count = 1
@@ -242,8 +245,8 @@ namespace robotPuGamepad {
     }
 
     /**
-     * Set the name that is announced over radio.
-     * @param value the gamepad name, eg: "PU"
+     * Set the robot name that is announced over radio.
+     * @param value the robot name, eg: "PU"
      */
     //% blockId=robotpu_gamepad_set_name
     //% block="set robot name to %value"

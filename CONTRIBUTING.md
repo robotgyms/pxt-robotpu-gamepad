@@ -1,0 +1,57 @@
+# Contributing
+
+This document is for developers of the extension. For usage documentation, see `README.md`.
+
+> **Note:** Changes after approval must continue to meet the [MakeCode extension approval](https://makecode.com/extensions/approval) requirements. Please keep README documentation, `test.ts`, the MIT `LICENSE`, and `icon.png` up to date with any API changes.
+
+## Development with Makefile
+
+This repository includes a `Makefile` to wrap common PXT and release commands.
+
+### Build and compile check
+
+```bash
+make build
+```
+
+This runs:
+
+```bash
+pxt target microbit
+pxt install
+pxt build
+```
+
+You can also use `make check` or `make test` as aliases for `make build`.
+
+### Clean local build output
+
+```bash
+make clean
+```
+
+This removes the local `built/` directory.
+
+### Release a new version
+
+```bash
+make release VERSION=v0.1.0
+```
+
+This will:
+
+1. Run the build.
+2. Update the `version` key in `pxt.json`.
+3. Stage all changes.
+4. Create a git commit named `Release v0.1.0` if there are staged changes.
+5. Push the commit to origin.
+6. Create and push the release tag.
+
+### Other useful targets
+
+- `make target` — install or refresh the MakeCode micro:bit target
+- `make install` — install package dependencies
+- `make tag VERSION=v0.1.0` — create a local git tag
+- `make push-tag VERSION=v0.1.0` — push a tag to origin
+
+Before running `make release`, make sure your GitHub authentication is configured and that the package meets the [MakeCode extension approval](https://makecode.com/extensions/approval) requirements.
