@@ -45,10 +45,10 @@ Use the `on gamepad button` block to run your own code. This example makes **B0*
 
 ```typescript
 robotPuGamepad.onButton(robotPuGamepad.GamepadButton.B0, function () {
-    radio.sendString("#puB0")
+    radio.sendString("#putHello!")
 })
 ```
-Note: this will override the default button action for B0.
+Note: this will override the default button action for B0. The `#put...` prefix is already understood by the robot; if you invent a new command you must also add a handler for it on the robot side.
 
 You can use `useDefaultButtonControls()` to restore the default button actions.
 

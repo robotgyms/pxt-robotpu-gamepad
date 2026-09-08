@@ -9,7 +9,7 @@ Gamepad micro:bit
   ├── Read joystick → #puturn / #puspeed
   ├── Read tilt     → #puroll / #pupitch
   ├── Press A/B/AB  → #puA / #puB / #puAB
-  └── P0–P4 buttons → #puB 0..4
+  └── B0–B4 buttons → #puB 0..4
           ↓ micro:bit radio (same channel)
 Robot PU micro:bit
   ├── radio.onReceivedValue → robotPuPro.runKeyValueCommand(key, value)
@@ -190,7 +190,7 @@ Edit `robotpu.ts` and add the new command to `cmdFuncDict` or to the `runStrCMD`
 
 ```typescript
 this.cmdFuncDict["#pub"] = (v) => {
-    music.playTone(Note.C4, music.beat(BeatFraction.Quarter))
+    music.playTone(Note.C, music.beat(BeatFraction.Quarter))
 }
 ```
 
