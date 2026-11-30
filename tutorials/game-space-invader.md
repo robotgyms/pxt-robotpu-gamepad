@@ -99,9 +99,7 @@ let ship3: game.LedSprite = null
 let ship2: game.LedSprite = null
 let ship: game.LedSprite = null
 let channel = 0
-let hidden = 0
 
-hidden = 160
 channel = 166
 init_buttons()
 

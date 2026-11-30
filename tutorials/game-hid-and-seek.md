@@ -51,7 +51,7 @@ function pick_words(row: number, column: number) {
 input.onButtonPressed(Button.AB, function () {
     add_content()
     basic.showString(name)
-    basic.showNumber(robotPuGamepad.currentChannel() - 160)
+    basic.showNumber(robotPuGamepad.currentChannel())
 })
 
 input.onGesture(Gesture.Shake, function () {
@@ -87,7 +87,7 @@ robotPuGamepad.start()
 - **`robotPuGamepad.start()`** — sets up the gamepad: radio channel, pull-ups, A/B/AB buttons, external B0–B4 buttons, and the background loop that sends `#puspeed`, `#puturn`, `#pupitch`, and `#puroll`.
 - **`robotPuGamepad.setName("Pu")`** — sets the gamepad name and also sends a `#pun` announcement to the robot.
 - **`sentences`** — a 4×4 phrase grid. `add_content()` fills the grid; one phrase includes the current `name`.
-- **`input.onButtonPressed(Button.AB)`** — refreshes the phrase grid and shows the current name and `currentChannel() - 160` on the display. The extension already sends the name over radio when the gamepad name is set.
+- **`input.onButtonPressed(Button.AB)`** — refreshes the phrase grid and shows the current name and channel number on the display. The extension already sends the name over radio when the gamepad name is set.
 - **`input.onGesture(Gesture.Shake)`** — starts the brute-force channel scan. For each `0..255` it sets `radio.setGroup(index)`, shows the index, and sends a prompt plus `turn` and `speed` commands. A 3-second pause gives the robot time to react.
 - **`input.onLogoEvent`** — micro:bit V2 only. It uses `pitch` and `roll` to pick a phrase and sends it as `#put<phrase>`. If the tilt is outside the grid, it sends `#pulogo`.
 

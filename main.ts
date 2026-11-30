@@ -1,12 +1,11 @@
 /**
  * MakeCode blocks for the Robot PU gamepad remote controller.
  */
-//% weight=50 color=#b34c00 icon="\uf11b"
+//% weight=100 color=#b34c00 icon="\uf11b"
 //% block="Robot PU Gamepad"
 //% groups='["Setup"]'
 namespace robotPuGamepad {
     let channel = 166
-    let hidden = 160
     let name = "PU"
     let started = false
     let cmd_count = 0
@@ -35,7 +34,6 @@ namespace robotPuGamepad {
     function initRadio(): void {
         radio.setGroup(channel)
         basic.showNumber(channel)
-        basic.showNumber(channel - hidden)
     }
 
     function initButtons(): void {
@@ -104,7 +102,6 @@ namespace robotPuGamepad {
             }
             radio.setGroup(channel)
             basic.showNumber(channel)
-            basic.showNumber(channel - hidden)
         })
 
         input.onButtonPressed(Button.B, function () {
@@ -115,7 +112,6 @@ namespace robotPuGamepad {
             }
             radio.setGroup(channel)
             basic.showNumber(channel)
-            basic.showNumber(channel - hidden)
         })
 
         input.onButtonPressed(Button.AB, function () {
@@ -123,7 +119,6 @@ namespace robotPuGamepad {
             radio.sendValue("#puAB", 1)
             radio.sendString("#pun" + name)
             basic.showString(name)
-            basic.showNumber(channel - hidden)
         })
 
         useDefaultButtonControls()
@@ -267,7 +262,7 @@ namespace robotPuGamepad {
     export function setChannel(value: number): void {
         channel = value
         radio.setGroup(channel)
-        basic.showNumber(channel - hidden)
+        basic.showNumber(channel)
     }
 
     /**

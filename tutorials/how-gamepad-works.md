@@ -23,7 +23,6 @@ let r = 0
 let cmd_count = 0
 let ack_count = 0
 let name = ""
-let hidden = 0
 let channel = 0
 
 pins.onPulsed(DigitalPin.P16, PulseValue.High, function () {
@@ -45,7 +44,7 @@ input.onButtonPressed(Button.A, function () {
         channel = 0
     }
     radio.setGroup(channel)
-    basic.showNumber(channel - hidden)
+    basic.showNumber(channel)
 })
 
 pins.onPulsed(DigitalPin.P15, PulseValue.High, function () {
@@ -57,7 +56,7 @@ input.onButtonPressed(Button.AB, function () {
     radio.sendValue("#puAB", 1)
     radio.sendString("#pun" + name)
     basic.showString(name)
-    basic.showNumber(channel - hidden)
+    basic.showNumber(channel)
 })
 
 radio.onReceivedString(function (receivedString) {
@@ -73,7 +72,7 @@ input.onButtonPressed(Button.B, function () {
         channel = 255
     }
     radio.setGroup(channel)
-    basic.showNumber(channel - hidden)
+    basic.showNumber(channel)
 })
 
 pins.onPulsed(DigitalPin.P8, PulseValue.High, function () {
@@ -83,9 +82,8 @@ pins.onPulsed(DigitalPin.P8, PulseValue.High, function () {
 
 function init_radio () {
     channel = 174
-    hidden = 160
     radio.setGroup(channel)
-    basic.showNumber(channel - hidden)
+    basic.showNumber(channel)
 }
 
 function Init_robot () {
@@ -133,14 +131,13 @@ basic.forever(function () {
 At the bottom of the program, several variables are declared:
 
 - `channel` — the current radio group.
-- `hidden` — an offset so the LED display shows a small number.
 - `name` — the gamepad name, broadcast with the `#pun` command.
 - `x` and `y` — the joystick values, mapped from the analog pins.
 - `pitch` and `roll` — the gamepad tilt values used for head control.
 
 ### 2. `init_radio()` / `initRadio()`
 
-The original program sets the default radio group to `174` and `hidden` to `160`. The radio group tells the micro:bit which "channel" to use. The LED display shows `channel - hidden` (so `174 - 160 = 14` at start). Both the gamepad and the robot must use the same radio group to talk.
+The program sets the default radio group to `174`. The radio group tells the micro:bit which "channel" to use. The LED display shows the channel number directly. Both the gamepad and the robot must use the same radio group to talk.
 
 In the `pxt-robotpu-gamepad` extension, `setChannel()` stores the channel value and `initRadio()` uses it when `start()` runs. This means you can call `robotPuGamepad.setChannel(166)` before `start()` and the gamepad will honor your choice instead of resetting it.
 
@@ -276,7 +273,7 @@ Both devices must use the same radio group:
 radio.setGroup(channel)
 ```
 
-The gamepad uses `channel = 174` by default. Use the **A** and **B** buttons to change the channel, then make sure Robot Pu is set to the same group with `robotPuPro.setChannel(channel)` or `radio.setGroup(channel)`.
+The sample program uses `channel = 174`; the extension defaults to `166`. Use the **A** and **B** buttons to change the channel, then make sure Robot Pu is set to the same group with `robotPuPro.setChannel(channel)` or `radio.setGroup(channel)`.
 
 ### BLE to radio bridge
 
