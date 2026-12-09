@@ -22,7 +22,28 @@ pxt install
 pxt build
 ```
 
-You can also use `make check` or `make test` as aliases for `make build`.
+You can also use `make check` as an alias for `make build`.
+`make test` runs the build plus the tutorial code check (`make tutcode`).
+
+### Tutorial code checks
+
+Code fences in `tutorials/*.md` and `README.md` are labeled so a single
+`pxt build` can compile every complete example:
+
+- ` ```typescript ` — a **complete program** that compiles standalone
+- ` ```typescript-fragment ` — a **partial snippet** referencing names
+  declared elsewhere
+- ` ```typescript-ignore ` — pseudocode or non-compilable illustration
+
+```bash
+make tutlabel   # auto-label fences after editing tutorials
+make tutcode    # compile all full-program snippets; 0 errors required
+```
+
+Snippets referencing packages outside this repo's dependencies
+(e.g. `robotPuPro.`) are reported but skipped. All enums and constants in
+this extension live inside the `robotPuGamepad` namespace — write
+`robotPuGamepad.EventName.X`, not a bare `EventName.X`.
 
 ### Clean local build output
 

@@ -6,3 +6,7 @@ package-lock.json
 tsconfig.json
 .pxt/
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc

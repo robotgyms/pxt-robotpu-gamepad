@@ -188,7 +188,7 @@ robotPuGamepad.onButton(robotPuGamepad.GamepadButton.B2, function () {
 
 Edit `robotpu.ts` and add the new command to `cmdFuncDict` or to the `runStrCMD` logic. For the `"#pub"` beep example:
 
-```typescript
+```typescript-fragment
 this.cmdFuncDict["#pub"] = (v) => {
     music.playTone(Note.C, music.beat(BeatFraction.Quarter))
 }
@@ -196,7 +196,7 @@ this.cmdFuncDict["#pub"] = (v) => {
 
 If the command takes a value, use a key/value command:
 
-```typescript
+```typescript-fragment
 // Gamepad side
 radio.sendValue("#pukick", 100)
 

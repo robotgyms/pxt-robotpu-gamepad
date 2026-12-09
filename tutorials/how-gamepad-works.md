@@ -269,7 +269,7 @@ radio.onReceivedString(function (text) {
 
 Both devices must use the same radio group:
 
-```typescript
+```typescript-fragment
 radio.setGroup(channel)
 ```
 

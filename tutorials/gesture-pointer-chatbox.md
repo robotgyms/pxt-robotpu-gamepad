@@ -104,7 +104,7 @@ input.onLogoEvent(TouchButtonEvent.Pressed, function () {
 
 Replace the `sentences` grid with birthday phrases and turn the gamepad into a party host. Tilt and tap the logo to let Robot Pu announce each line of the show:
 
-```typescript
+```typescript-fragment
 sentences = [
     ["Happy Birthday!", "Make a wish!", "Blow out candles!", "Time for cake!"],
     ["You are awesome!", "Let's celebrate!", "Hip hip hooray!", "Give gifts!"],
@@ -125,7 +125,7 @@ Make a 4×4 answer board. Ask a question aloud, then tilt the gamepad to the ans
 
 Load the grid with greetings for different times of day and occasions:
 
-```typescript
+```typescript-fragment
 sentences = [
     ["Good Morning!", "Good afternoon!", "Good evening!", "Good night!"],
     ["Hello!", "How are you?", "Nice to meet you!", "See you later!"],
