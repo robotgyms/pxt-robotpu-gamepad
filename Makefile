@@ -1,6 +1,8 @@
-.PHONY: target install build check test release tag push-tag clean tutlabel tutcode help
+.PHONY: target install build check test release tag push-tag clean tutlabel tutcode extreview checkpkgcfg help
 
 PXT ?= pxt
+# extra args for pxt build, e.g. make test PXTARGS=--cloud (C++ packages)
+PXTARGS ?=
 
 # Normalize the version: pxt.json wants x.y.z, the git tag wants vx.y.z.
 PXT_VERSION := $(shell echo "$(VERSION)" | sed 's/^v//')
@@ -13,9 +15,12 @@ install: target
 	$(PXT) install
 
 build: install
-	$(PXT) build
+	$(PXT) build $(PXTARGS)
 
 check: build
+
+checkpkgcfg:
+	$(PXT) checkpkgcfg
 
 # Label tutorial code fences: ```typescript (full program) vs
 # ```typescript-fragment (references names it doesn't declare).
@@ -25,9 +30,14 @@ tutlabel:
 # Compile all full-program tutorial snippets in one pxt build.
 # Snippets referencing packages outside this repo's deps are skipped.
 tutcode:
-	python3 tools/check_tutorial_code.py --skip-ns robotPuPro.
+	python3 tools/check_tutorial_code.py $(PXTARGS) --skip-ns robotPuPro.
 
-test: build tutcode
+# MakeCode extension-approval checklist (required files, package config,
+# jsdoc coverage). Warns don't fail; missing files/config do.
+extreview:
+	python3 tools/check_extension.py
+
+test: checkpkgcfg build tutcode extreview
 
 release: build
 	@test -n "$(VERSION)" || (echo "Usage: make release VERSION=[v]x.y.z" && exit 1)

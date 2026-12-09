@@ -23,7 +23,7 @@ pxt build
 ```
 
 You can also use `make check` as an alias for `make build`.
-`make test` runs the build plus the tutorial code check (`make tutcode`).
+`make test` runs `checkpkgcfg` + build + tutorial code check + the MakeCode extension-review checklist (`make extreview`).
 
 ### Tutorial code checks
 
