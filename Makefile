@@ -39,7 +39,7 @@ extreview:
 
 test: checkpkgcfg build tutcode extreview
 
-release: build
+release: test
 	@test -n "$(VERSION)" || (echo "Usage: make release VERSION=[v]x.y.z" && exit 1)
 	python3 -c 'import json; p="pxt.json"; v="$(PXT_VERSION)"; data=json.load(open(p)); data["version"]=v; open(p,"w").write(json.dumps(data, indent=4) + "\n")'
 	git add -A
@@ -66,7 +66,7 @@ help:
 	@echo "  make test   - build + tutorial code check"
 	@echo "  make tutcode - compile all full-program tutorial snippets"
 	@echo "  make tutlabel - auto-label tutorial code fences"
-	@echo "  make release VERSION=0.1.1 - bump pxt.json, commit, push, and tag vx.y.z"
+	@echo "  make release VERSION=0.1.1 - run full test suite, then bump pxt.json, commit, push, tag"
 	@echo "  make release VERSION=v0.1.1 - same as above"
 	@echo "  make tag VERSION=0.1.1 - create a local release tag (always normalized to v0.1.1)"
 	@echo "  make push-tag VERSION=0.1.1 - create and push the release tag"
